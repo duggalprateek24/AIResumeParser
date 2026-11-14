@@ -1,10 +1,19 @@
 
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": {
-    "api/index.py": {
-      "includeFiles": "data/**",
-      "maxDuration": 60
+  "builds": [
+    {
+      "src": "server/index.py",
+      "use": "@vercel/python",
+      "config": {
+        "includeFiles": ["data/**"]
+      }
     }
-  }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "server/index.py"
+    }
+  ]
 }
