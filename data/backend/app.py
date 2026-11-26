@@ -54,10 +54,10 @@ JD_FILES = {
     "Machine Learning Engineer": "ML.txt"
 }
 JD_PDFS = {
-    "frontend": "frontend.pdf",
-    "backend": "backend.pdf",
-    "fullstack": "full_stack.pdf",
-    "business": "business.pdf",
+    "frontend": "Frontend.pdf",
+    "backend": "Backend.pdf",
+    "fullstack": "Full_stack.pdf",
+    "business": "Business.pdf",
     "ml": "ML.pdf"
 }
 os.makedirs(
