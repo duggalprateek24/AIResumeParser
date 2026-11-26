@@ -1,11 +1,13 @@
 
+import csv
 import os
-import pandas as pd
 import spacy
 
 from spacy.matcher import PhraseMatcher
 
-nlp = spacy.load("en_core_web_sm")
+# Only the tokenizer is needed for phrase matching, so use a blank English
+# pipeline instead of loading the full en_core_web_sm model (saves memory).
+nlp = spacy.blank("en")
 
 matcher = PhraseMatcher(
     nlp.vocab,
@@ -23,14 +25,12 @@ SKILL_FILE = os.path.abspath(
     )
 )
 print(SKILL_FILE)
-df = pd.read_csv(SKILL_FILE)
-
-skills = (
-    df["skill"]
-    .dropna()
-    .astype(str)
-    .tolist()
-)
+with open(SKILL_FILE, newline="", encoding="utf-8") as file:
+    skills = [
+        row["skill"].strip()
+        for row in csv.DictReader(file)
+        if row.get("skill") and row["skill"].strip()
+    ]
 
 patterns = [
     nlp.make_doc(skill)
