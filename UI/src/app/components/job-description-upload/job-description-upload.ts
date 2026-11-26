@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { JobDescription } from '../../services/job-description';
+import { environment } from '../../../environments/environment';
 const ALLOWED_EXTENSIONS = ['.pdf', '.docx', '.txt'];
 
 @Component({
@@ -137,7 +138,7 @@ viewJD(job: string): void {
 
   if (role) {
     window.open(
-      `http://127.0.0.1:9000/api/jd/${role}`,
+      `${environment.apiBaseUrl}/api/jd/${role}`,
       '_blank'
     );
   }

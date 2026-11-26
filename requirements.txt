@@ -1,7 +1,10 @@
-#PDF parsing
+# CPU-only PyTorch (avoids ~2GB of CUDA libraries on Render)
+--extra-index-url https://download.pytorch.org/whl/cpu
+
+# PDF parsing
 PyMuPDF
 
-# word parsing
+# Word parsing
 python-docx
 
 # API server
@@ -9,13 +12,12 @@ Flask
 flask-cors
 gunicorn
 
-#for matching 
+# Matching
+torch
 sentence-transformers
- scikit-learn
+scikit-learn
 
-
-spacy 
+# Skill extraction
+spacy>=3.8,<3.9
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
 pandas
-
-
-# python -m spacy download en_core_web_sm
